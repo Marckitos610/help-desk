@@ -43,8 +43,8 @@ class EvaluacionNotificacionReporteComponentTest extends AbstractComponentTest {
                 "data", "", "application/json",
                 """
                 {
-                  "areaId": 3,
-                  "tipoIncidenciaId": 5,
+                  "areaId": 1,
+                  "tipoIncidenciaId": 1,
                   "prioridadId": 1,
                   "asunto": "Falla en login OAuth",
                   "descripcion": "No redirige tras callback"

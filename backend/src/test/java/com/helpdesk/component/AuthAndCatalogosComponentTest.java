@@ -32,7 +32,7 @@ class AuthAndCatalogosComponentTest extends AbstractComponentTest {
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
                 .andExpect(jsonPath("$.usuario.rol.nombre").value("ADMIN"))
                 .andExpect(jsonPath("$.usuario.rol.esAreaOperativa").value(true))
-                .andExpect(jsonPath("$.usuario.area.nombre").value("Soporte Técnico"))
+                .andExpect(jsonPath("$.usuario.area.nombre").value("Sistemas"))
                 .andReturn().getResponse().getContentAsString();
 
         JsonNode json = objectMapper.readTree(loginResponse);

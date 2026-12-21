@@ -38,13 +38,13 @@ class TicketComponentTest extends AbstractComponentTest {
         String agenteDevToken = loginAs("taylor.navarro@helpdesk.com");
         String adminToken = loginAs("alex.rivera@helpdesk.com");
 
-        // 1. Solicitante creates ticket in Desarrollo y Bugs (areaId=3, tipoIncidenciaId=5, prioridadId=2) with PNG
+        // 1. Solicitante creates ticket in Sistemas (areaId=1, tipoIncidenciaId=1, prioridadId=2) with PNG
         MockMultipartFile dataPart = new MockMultipartFile(
                 "data", "", "application/json",
                 """
                 {
-                  "areaId": 3,
-                  "tipoIncidenciaId": 5,
+                  "areaId": 1,
+                  "tipoIncidenciaId": 1,
                   "prioridadId": 2,
                   "asunto": "Error al exportar CSV",
                   "descripcion": "Arroja 500 cuando no hay filtros"
