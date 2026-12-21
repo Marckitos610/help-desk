@@ -49,7 +49,7 @@ class AuthServiceTest {
     private final Rol adminRol = new Rol(1L, "ADMIN", "Admin", true, true, true);
     private final Area area = new Area(1L, "Soporte Técnico", "Soporte", true, now);
     private final Usuario activeUser = new Usuario(
-            1L, "Admin", "admin@helpdesk.com", "$2a$hash", adminRol, area, true, now);
+            1L, "Admin", "alex.rivera@helpdesk.com", "$2a$hash", adminRol, area, true, now);
 
     @BeforeEach
     void setUp() {
@@ -59,7 +59,7 @@ class AuthServiceTest {
 
     @Test
     void shouldLoginSuccessfullyWithValidCredentials() {
-        when(usuarioRepository.findByCorreo("admin@helpdesk.com")).thenReturn(Optional.of(activeUser));
+        when(usuarioRepository.findByCorreo("alex.rivera@helpdesk.com")).thenReturn(Optional.of(activeUser));
         when(passwordEncoder.matches("password", "$2a$hash")).thenReturn(true);
         when(clockPort.now()).thenReturn(now);
         when(tokenProvider.generateAccessToken(activeUser)).thenReturn("jwt-access-token");
