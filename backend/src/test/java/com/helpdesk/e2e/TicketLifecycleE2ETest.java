@@ -52,8 +52,8 @@ class TicketLifecycleE2ETest {
                 .header("Authorization", "Bearer " + solToken)
                 .multiPart("data", """
                         {
-                          "areaId": 3,
-                          "tipoIncidenciaId": 5,
+                          "areaId": 1,
+                          "tipoIncidenciaId": 1,
                           "prioridadId": 2,
                           "asunto": "E2E: Bug en exportación",
                           "descripcion": "Prueba integral en Docker Compose"
