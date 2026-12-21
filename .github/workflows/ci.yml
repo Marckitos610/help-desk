@@ -21,7 +21,7 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
       - name: Compile and run unit tests
-        run: ./mvnw test -Dgroups=unit -B
+        run: bash ./mvnw test -Dgroups=unit -B
 
   component-tests:
     name: Component Tests (Testcontainers)
@@ -38,7 +38,7 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
       - name: Run component tests
-        run: ./mvnw test -Dgroups=component -B
+        run: bash ./mvnw test -Dgroups=component -B
 
   e2e-tests:
     name: E2E Tests (Docker Compose)
@@ -57,7 +57,7 @@ jobs:
         working-directory: backend
         env:
           E2E_BASE_URL: http://localhost:18080
-        run: ./mvnw test -DexcludedGroups=none -Dgroups=e2e -B
+        run: bash ./mvnw test -DexcludedGroups=none -Dgroups=e2e -B
       - name: Tear down E2E stack
         if: always()
         run: docker compose -f docker-compose.test.yml down -v
