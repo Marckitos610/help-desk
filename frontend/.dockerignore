@@ -1,0 +1,13 @@
+# Archivos y directorios excluidos del contexto de compilación de Docker.
+node_modules
+dist
+.env
+.env.*
+!.env.example
+.git
+*.log
+coverage
+.vscode
+Dockerfile
+.dockerignore
+

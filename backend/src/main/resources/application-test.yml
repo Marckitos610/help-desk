@@ -1,0 +1,10 @@
+spring:
+  jpa:
+    show-sql: false
+
+app:
+  sla:
+    scheduler-enabled: false
+  storage:
+    local-dir: ${java.io.tmpdir}/helpdesk-test-uploads
+

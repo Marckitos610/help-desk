@@ -1,0 +1,17 @@
+# Dependencias y compilaciones
+frontend/node_modules/
+frontend/dist/
+backend/target/
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+
+# Archivos de desarrollo y entrega
+help-desk-entrega.zip
+uploads/

@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: helpdesk-api
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Mazatlan
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+  jackson:
+    time-zone: America/Mazatlan
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+app:
+  timezone: America/Mazatlan
+  errors:
+    base-uri: ${APP_ERRORS_BASE_URI:https://api.helpdesk.com/errors}
+  cors:
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:5173,http://localhost:3000,https://*.ngrok-free.dev}
+  jwt:
+    secret: ${JWT_SECRET:c3VwZXItc2VjcmV0LWp3dC1rZXktZm9yLWhlbHBkZXNrLWFwaS0yMDI2LTI1Ni1iaXRz}
+    access-token-expiration-seconds: ${JWT_ACCESS_EXPIRATION:1800}
+    refresh-token-expiration-seconds: ${JWT_REFRESH_EXPIRATION:604800}
+  ticket:
+    folio-prefix: ${TICKET_FOLIO_PREFIX:TCK}
+    max-attachments: 3
+    max-attachment-size-bytes: 5242880
+  storage:
+    local-dir: ${STORAGE_LOCAL_DIR:./uploads}
+  sla:
+    workday-start: ${SLA_WORKDAY_START:07:00}
+    workday-end: ${SLA_WORKDAY_END:21:00}
+    work-days: ${SLA_WORK_DAYS:MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY}
+    warning-threshold-percent: ${SLA_WARNING_PERCENT:80}
+    auto-close-business-hours: ${SLA_AUTO_CLOSE_HOURS:72}
+    scheduler-enabled: ${SLA_SCHEDULER_ENABLED:true}
+

@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/helpdesk_core}
+    username: ${SPRING_DATASOURCE_USERNAME:helpdesk_admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:helpdesk_secret}
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    com.helpdesk: DEBUG
+    org.springframework.security: INFO
+
