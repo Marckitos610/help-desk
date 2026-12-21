@@ -34,9 +34,9 @@ class EvaluacionNotificacionReporteComponentTest extends AbstractComponentTest {
 
     @Test
     void shouldEvaluateTicketReadNotificationsAndExportReports() throws Exception {
-        String solToken = loginAs("solicitante@helpdesk.com");
-        String agenteToken = loginAs("agente.dev@helpdesk.com");
-        String supervisorToken = loginAs("supervisor@helpdesk.com");
+        String solToken = loginAs("jordan.reyes@helpdesk.com");
+        String agenteToken = loginAs("taylor.navarro@helpdesk.com");
+        String supervisorToken = loginAs("morgan.silva@helpdesk.com");
 
         // Create ticket, assign to agente.dev (id=3), resolve it
         MockMultipartFile dataPart = new MockMultipartFile(

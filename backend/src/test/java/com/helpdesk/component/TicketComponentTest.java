@@ -34,9 +34,9 @@ class TicketComponentTest extends AbstractComponentTest {
 
     @Test
     void shouldExecuteFullTicketLifecycleWithAttachmentsRbacAndHistory() throws Exception {
-        String solicitanteToken = loginAs("solicitante@helpdesk.com");
-        String agenteDevToken = loginAs("agente.dev@helpdesk.com");
-        String adminToken = loginAs("admin@helpdesk.com");
+        String solicitanteToken = loginAs("jordan.reyes@helpdesk.com");
+        String agenteDevToken = loginAs("taylor.navarro@helpdesk.com");
+        String adminToken = loginAs("alex.rivera@helpdesk.com");
 
         // 1. Solicitante creates ticket in Desarrollo y Bugs (areaId=3, tipoIncidenciaId=5, prioridadId=2) with PNG
         MockMultipartFile dataPart = new MockMultipartFile(

@@ -42,10 +42,10 @@ class TicketLifecycleE2ETest {
 
     @Test
     void fullEndToEndTicketLifecycleAgainstContainerizedStack() {
-        String solToken = login("solicitante@helpdesk.com");
-        String agenteToken = login("agente.dev@helpdesk.com");
-        String adminToken = login("admin@helpdesk.com");
-        String supervisorToken = login("supervisor@helpdesk.com");
+        String solToken = login("jordan.reyes@helpdesk.com");
+        String agenteToken = login("taylor.navarro@helpdesk.com");
+        String adminToken = login("alex.rivera@helpdesk.com");
+        String supervisorToken = login("morgan.silva@helpdesk.com");
 
         // 1. Create ticket with attachment
         int ticketId = given()

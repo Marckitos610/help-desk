@@ -33,7 +33,7 @@ class AdminComponentTest extends AbstractComponentTest {
 
     @Test
     void shouldForbidNonAdminUsersFromAdminEndpoints() throws Exception {
-        String solicitanteToken = loginAs("solicitante@helpdesk.com");
+        String solicitanteToken = loginAs("jordan.reyes@helpdesk.com");
 
         mockMvc.perform(get("/api/v1/admin/usuarios")
                         .header("Authorization", "Bearer " + solicitanteToken))
@@ -43,7 +43,7 @@ class AdminComponentTest extends AbstractComponentTest {
 
     @Test
     void shouldManageUsuariosAreasTiposAndPrioridadesAsAdmin() throws Exception {
-        String adminToken = loginAs("admin@helpdesk.com");
+        String adminToken = loginAs("alex.rivera@helpdesk.com");
 
         // Reject operative role (AGENTE id=3) without areaId
         mockMvc.perform(post("/api/v1/admin/usuarios")

@@ -22,7 +22,7 @@ class AuthAndCatalogosComponentTest extends AbstractComponentTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
-                                  "correo": "admin@helpdesk.com",
+                                  "correo": "alex.rivera@helpdesk.com",
                                   "password": "password"
                                 }
                                 """))
@@ -42,7 +42,7 @@ class AuthAndCatalogosComponentTest extends AbstractComponentTest {
         mockMvc.perform(get("/api/v1/auth/me")
                         .header("Authorization", "Bearer " + accessToken))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.correo").value("admin@helpdesk.com"));
+                .andExpect(jsonPath("$.correo").value("alex.rivera@helpdesk.com"));
 
         mockMvc.perform(post("/api/v1/auth/refresh")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -62,7 +62,7 @@ class AuthAndCatalogosComponentTest extends AbstractComponentTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
-                                  "correo": "solicitante@helpdesk.com",
+                                  "correo": "jordan.reyes@helpdesk.com",
                                   "password": "password"
                                 }
                                 """))
